@@ -4,6 +4,12 @@ A ten-level memory game for the **PIC18F452** running at **8 MHz**. Watch the bl
 
 [Watch the demo](./VID_20261211_221229.mp4) · [View the C source](./Simon%20Memory%20Game.c) · [Open the Proteus project](./Simon%20Memory%20Game.pdsprj)
 
+
+
+https://github.com/user-attachments/assets/05f4c5e7-ae2d-417e-8a7c-a5d26da641cc
+
+
+
 ## How to play
 
 1. At `Simon Memory` / `Press Start`, press and release **Start** (RB4).
