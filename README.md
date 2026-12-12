@@ -2,6 +2,10 @@
 
 A 10-level reaction time and sequence memory game built in C for the **PIC18F452** microcontroller (8 MHz) using **mikroC PRO for PIC**, complete with a **Proteus** simulation and demo video.
 
+## Demo
+
+[Watch the demo video](./reaction_memory_game_demo.mp4)
+
 ## Files
 
 - `reaction_memory_game.c` — mikroC firmware handling the 10-level game loop, Timer2 1 ms tick ISR, non-blocking debounced inputs, Xorshift16 RNG, and 16×2 LCD UI
