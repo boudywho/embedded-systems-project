@@ -2,13 +2,9 @@
 
 A ten-level memory game for the **PIC18F452** running at **8 MHz**. Watch the blue, red and green LEDs, then repeat the sequence using the matching buttons. The LCD shows how long it took to enter the full answer.
 
-[Watch the demo](./VID_20261211_221229.mp4) · [View the C source](./Simon%20Memory%20Game.c) · [Open the Proteus project](./Simon%20Memory%20Game.pdsprj)
-
-
+[Watch the demo](./DEMO.mp4) · [View the C source](./Project_Code.c) · [Open the Proteus project](./Project_Proteus_Schematic.pdsprj) · [Get the simulation HEX](./Project_Firmware.hex)
 
 https://github.com/user-attachments/assets/05f4c5e7-ae2d-417e-8a7c-a5d26da641cc
-
-
 
 ## How to play
 
@@ -16,7 +12,7 @@ https://github.com/user-attachments/assets/05f4c5e7-ae2d-417e-8a7c-a5d26da641cc
 2. Watch the LEDs. Each level adds one pseudorandom color to the previous sequence. The same color can appear twice in a row.
 3. When the LCD shows `Repeat Sequence` / `Your Turn!`, enter the colors in order. Release each button before pressing the next.
 4. A correct answer advances to the next level. A wrong color or a timeout ends the game. The LCD shows the result and elapsed time for about 1.5 seconds.
-5. After level 10, the game writes `YOU WIN!` / `All 10 Levels` and immediately returns to the start screen. The win message can be too brief to see.
+5. Complete level 10 to win. The firmware writes `YOU WIN!` and `All 10 Levels` to the LCD.
 
 **Replay** shares RB4 with Start. Press it during your turn to cancel and return to the start screen. A tap entirely during the level introduction, LED playback or result display is ignored. MCLR resets the controller.
 
@@ -55,17 +51,17 @@ For example, level 3 takes 2.25 seconds to play back. The player then has 3 seco
 ### Build the original source in mikroC
 
 1. Create a **mikroC PRO for PIC** project for **PIC18F452** at **8.000 MHz**.
-2. Add `Simon Memory Game.c` and enable the **Lcd** and **Conversions** libraries.
+2. Add `Project_Code.c` and enable the **Lcd** and **Conversions** libraries.
 3. For the external crystal, use **HS** without PLL. Disable the watchdog and low-voltage programming. Build the project to produce a HEX file.
 
 ### Run in Proteus
 
-1. Open `Simon Memory Game.pdsprj` and stop the simulation.
-2. Open the PIC18F452 properties, browse to the desired HEX under **Program File**, and confirm **8 MHz**. The saved path may point to a different computer.
+1. Open `Project_Proteus_Schematic.pdsprj` and stop the simulation.
+2. Open the PIC18F452 properties. Under **Program File**, browse to `Project_Firmware.hex` in the project folder or select the HEX you built in mikroC. The schematic still points to an old local path, so select the file on your computer and confirm the clock is **8 MHz**.
 3. Start the simulation. Check that the LEDs are off and the LCD shows `Press Start`. Start level 1 and leave it unanswered to check for `TIME OUT!` at approximately 3 seconds.
 
 ### Simulation build
 
-`MyProject.hex` is a separate simulation build of the original game logic from commit `40676ab`. It uses SDCC 4.2.0 and gputils with a compatibility layer for mikroC register syntax, LCD routines, delays and number formatting. The original C file is unchanged.
+`Project_Firmware.hex` contains the same game logic as `Project_Code.c`. We built this simulation version with SDCC 4.2.0 and gputils using a compatibility layer for mikroC register syntax, LCD routines, delays and number formatting.
 
-In gpsim at 8 MHz, this build completed all ten levels and 55 flashes. Tests also covered incorrect input, held buttons, Replay and all four timeout limits. This build has not been verified in Proteus or on the physical board. Keep the original board firmware for a known working hardware setup.
+At 8 MHz in gpsim, the simulation build completed all ten levels and 55 flashes. Tests also covered incorrect input, held buttons, Replay and all four timeout limits. We have only verified this HEX in gpsim. The physical prototype uses the original mikroC build.
