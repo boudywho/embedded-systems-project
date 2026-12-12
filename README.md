@@ -1,12 +1,12 @@
-# Simon Memory Game (PIC18F452)
+# Reaction Time and Sequence Memory Game (PIC18F452)
 
-A 10-level Simon-style LED memory game built in C for the **PIC18F452** microcontroller (8 MHz) using **mikroC PRO for PIC**, complete with a **Proteus** simulation and hardware demo video.
+A 10-level reaction time and sequence memory game built in C for the **PIC18F452** microcontroller (8 MHz) using **mikroC PRO for PIC**, complete with a **Proteus** simulation and demo video.
 
 ## Files
 
-- `Simon Memory Game.c` — mikroC firmware handling the 10-level game loop, Timer2 1 ms tick ISR, non-blocking debounced inputs, Xorshift16 RNG, and 16×2 LCD UI
-- `Simon Memory Game.pdsprj` — Proteus schematic (PIC18F452, 8 MHz crystal, LM016L 16×2 LCD, 3 LEDs, and 4 push buttons with external pull-up resistors)
-- `VID_20261211_221229.mp4` — demo video of the game running
+- `reaction_memory_game.c` — mikroC firmware handling the 10-level game loop, Timer2 1 ms tick ISR, non-blocking debounced inputs, Xorshift16 RNG, and 16×2 LCD UI
+- `reaction_memory_game.pdsprj` — Proteus schematic (PIC18F452, 8 MHz crystal, LM016L 16×2 LCD, 3 LEDs, and 4 push buttons with external pull-up resistors)
+- `reaction_memory_game_demo.mp4` — demo video of the game running
 
 ## Pinout
 
@@ -29,5 +29,5 @@ A 10-level Simon-style LED memory game built in C for the **PIC18F452** microcon
 
 ## Running It
 
-1. Open `Simon Memory Game.c` in **mikroC PRO for PIC** configured for **PIC18F452** at **8 MHz** (with the `Lcd` and `Conversions` libraries enabled) and compile to `.hex`.
-2. Open `Simon Memory Game.pdsprj` in **Proteus**, load the generated `.hex` file into the PIC18F452, and run the simulation.
+1. Open `reaction_memory_game.c` in **mikroC PRO for PIC** configured for **PIC18F452** at **8 MHz** (with the `Lcd` and `Conversions` libraries enabled) and compile to `.hex`.
+2. Open `reaction_memory_game.pdsprj` in **Proteus**, load the generated `.hex` file into the PIC18F452, and run the simulation.
